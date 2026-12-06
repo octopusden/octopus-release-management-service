@@ -16,4 +16,4 @@ jobs:
         with:
           node-version: 22
       # Lints the committed spec; the openApiSpecCheck task (run by `gradlew build`) keeps it in sync with the code.
-      - run: npx --yes @stoplight/spectral-cli@6.17.1 lint --ruleset .spectral.yaml --fail-severity=warn docs/openapi.json
+      - run: npx --yes --ignore-scripts @stoplight/spectral-cli@6.17.1 lint --ruleset .spectral.yaml --fail-severity=warn docs/openapi.json
