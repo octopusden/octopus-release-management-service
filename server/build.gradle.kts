@@ -116,6 +116,12 @@ tasks.check {
     dependsOn(openApiSpecCheck)
 }
 
+// No coverage agent for this slice: it adds nothing to coverage, and with `-x test` the root build disables
+// the kover tasks that produce the agent jar. Kover attaches its provider in afterEvaluate, so drop it after.
+afterEvaluate {
+    openApiSpecCheck.configure { jvmArgumentProviders.clear() }
+}
+
 docker {
     springBootApplication {
         baseImage.set("${"dockerRegistry".getExt()}/eclipse-temurin:21-jdk")
