@@ -1,0 +1,6 @@
+extends:
+  - https://raw.githubusercontent.com/octopusden/octopus-quality-gates/7c7d724bcea563e7e51a4b5a9d17e153bf62a796/rest-api-lint/octopus-rest.spectral.yaml
+
+# Overrides for existing violations only, each naming its entry in the debt issue
+# https://github.com/octopusden/octopus-release-management-service/issues/89
+# None needed today: the remaining findings are info-level and do not fail at --fail-severity=warn.

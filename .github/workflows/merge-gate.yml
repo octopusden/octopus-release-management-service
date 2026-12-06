@@ -18,10 +18,13 @@ jobs:
   security:
     uses: ./.github/workflows/security.yml
 
+  rest-api-lint:
+    uses: ./.github/workflows/rest-api-lint.yml
+
   gate-merge:
     name: gate/merge
     if: ${{ always() }}
-    needs: [build, quality, security]
+    needs: [build, quality, security, rest-api-lint]
     runs-on: ubuntu-latest
     steps:
       - uses: octopusden/octopus-base/.github/actions/merge-gate@v3.0.2

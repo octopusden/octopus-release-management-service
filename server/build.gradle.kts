@@ -87,6 +87,35 @@ when ("testPlatform".getExt()) {
     }
 }
 
+// The committed OpenAPI spec guard. A controller slice, so it needs none of the docker/okd wiring
+// above; it is split out of `test` (which has that wiring) and runs from `check` / `build`.
+// `-PupdateSpec` rewrites docs/openapi.json instead of only comparing against it.
+val openApiSpecTestClass = "org.octopusden.octopus.releasemanagementservice.controller.OpenApiSpecTest"
+
+tasks.test {
+    filter { excludeTestsMatching(openApiSpecTestClass) }
+}
+
+val openApiSpecCheck by tasks.registering(Test::class) {
+    description = "Fails when docs/openapi.json differs from the spec springdoc generates."
+    group = "verification"
+    val testSourceSet = sourceSets.test.get()
+    testClassesDirs = testSourceSet.output.classesDirs
+    classpath = testSourceSet.runtimeClasspath
+    filter { includeTestsMatching(openApiSpecTestClass) }
+    systemProperty("openapi.spec.file", File(rootDir, "docs/openapi.json").path)
+    systemProperty("openapi.spec.update", providers.gradleProperty("updateSpec").isPresent.toString())
+    // the withType<Test> blocks above wired docker/okd into every Test task, this one needs none of it
+    setDependsOn(emptyList<Any>())
+    setFinalizedBy(emptyList<Any>())
+    dependsOn(tasks.testClasses)
+    outputs.upToDateWhen { false }
+}
+
+tasks.check {
+    dependsOn(openApiSpecCheck)
+}
+
 docker {
     springBootApplication {
         baseImage.set("${"dockerRegistry".getExt()}/eclipse-temurin:21-jdk")

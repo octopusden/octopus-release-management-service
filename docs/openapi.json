@@ -1,0 +1,1034 @@
+{
+  "components" : {
+    "schemas" : {
+      "BuildDTO" : {
+        "properties" : {
+          "buildParameters" : {
+            "$ref" : "#/components/schemas/BuildParameters"
+          },
+          "commits" : {
+            "items" : {
+              "$ref" : "#/components/schemas/CommitDTO"
+            },
+            "type" : "array"
+          },
+          "component" : {
+            "type" : "string"
+          },
+          "dependencies" : {
+            "items" : {
+              "$ref" : "#/components/schemas/ShortBuildDTO"
+            },
+            "type" : "array"
+          },
+          "hotfix" : {
+            "type" : "boolean"
+          },
+          "limitations" : {
+            "type" : "string"
+          },
+          "lineVersion" : {
+            "type" : "string"
+          },
+          "parents" : {
+            "items" : {
+              "$ref" : "#/components/schemas/ShortBuildDTO"
+            },
+            "type" : "array"
+          },
+          "status" : {
+            "enum" : [ "BUILD", "RC", "RELEASE" ],
+            "type" : "string"
+          },
+          "statusHistory" : {
+            "additionalProperties" : {
+              "format" : "date-time",
+              "type" : "string"
+            },
+            "type" : "object"
+          },
+          "version" : {
+            "type" : "string"
+          }
+        },
+        "required" : [ "buildParameters", "commits", "component", "dependencies", "hotfix", "parents", "status", "statusHistory", "version" ],
+        "type" : "object"
+      },
+      "BuildDependencySearchRequest" : {
+        "properties" : {
+          "component" : {
+            "type" : "string"
+          },
+          "dependencies" : {
+            "items" : {
+              "$ref" : "#/components/schemas/DependencySearchCriteria"
+            },
+            "type" : "array",
+            "uniqueItems" : true
+          },
+          "descending" : {
+            "type" : "boolean"
+          },
+          "limit" : {
+            "format" : "int32",
+            "type" : "integer"
+          },
+          "requireAllDependencies" : {
+            "type" : "boolean"
+          },
+          "statuses" : {
+            "items" : {
+              "enum" : [ "BUILD", "RC", "RELEASE" ],
+              "type" : "string"
+            },
+            "type" : "array",
+            "uniqueItems" : true
+          },
+          "versionRange" : {
+            "$ref" : "#/components/schemas/VersionRange"
+          }
+        },
+        "required" : [ "component", "dependencies", "descending", "requireAllDependencies", "statuses", "versionRange" ],
+        "type" : "object"
+      },
+      "BuildDependencySearchResult" : {
+        "properties" : {
+          "component" : {
+            "type" : "string"
+          },
+          "dependencies" : {
+            "items" : {
+              "$ref" : "#/components/schemas/ShortBuildDTO"
+            },
+            "type" : "array"
+          },
+          "hotfix" : {
+            "type" : "boolean"
+          },
+          "status" : {
+            "enum" : [ "BUILD", "RC", "RELEASE" ],
+            "type" : "string"
+          },
+          "version" : {
+            "type" : "string"
+          }
+        },
+        "required" : [ "component", "dependencies", "hotfix", "status", "version" ],
+        "type" : "object"
+      },
+      "BuildParameters" : {
+        "properties" : {
+          "javaVersion" : {
+            "type" : "string"
+          },
+          "mavenVersion" : {
+            "type" : "string"
+          }
+        },
+        "type" : "object"
+      },
+      "CommitDTO" : {
+        "properties" : {
+          "branch" : {
+            "type" : "string"
+          },
+          "inReleaseBranch" : {
+            "type" : "boolean"
+          },
+          "repository" : {
+            "type" : "string"
+          },
+          "sha" : {
+            "type" : "string"
+          }
+        },
+        "required" : [ "repository", "sha" ],
+        "type" : "object"
+      },
+      "ComponentDTO" : {
+        "properties" : {
+          "id" : {
+            "type" : "string"
+          }
+        },
+        "required" : [ "id" ],
+        "type" : "object"
+      },
+      "ComponentVersionDTO" : {
+        "properties" : {
+          "component" : {
+            "type" : "string"
+          },
+          "parents" : {
+            "items" : {
+              "$ref" : "#/components/schemas/ComponentVersionDTO"
+            },
+            "type" : "array"
+          },
+          "version" : {
+            "type" : "string"
+          }
+        },
+        "required" : [ "component", "parents", "version" ],
+        "type" : "object"
+      },
+      "DependencySearchCriteria" : {
+        "properties" : {
+          "component" : {
+            "type" : "string"
+          },
+          "versionRange" : {
+            "$ref" : "#/components/schemas/VersionRange"
+          }
+        },
+        "required" : [ "component", "versionRange" ],
+        "type" : "object"
+      },
+      "ErrorResponse" : {
+        "properties" : {
+          "errorCode" : {
+            "enum" : [ "OTHER", "NOT_FOUND", "ALREADY_EXISTS", "ARGUMENTS_NOT_COMPATIBLE" ],
+            "type" : "string"
+          },
+          "errorMessage" : {
+            "type" : "string"
+          }
+        },
+        "required" : [ "errorCode", "errorMessage" ],
+        "type" : "object"
+      },
+      "IssueReleasesDTO" : {
+        "properties" : {
+          "releases" : {
+            "items" : {
+              "$ref" : "#/components/schemas/ComponentVersionDTO"
+            },
+            "type" : "array"
+          }
+        },
+        "required" : [ "releases" ],
+        "type" : "object"
+      },
+      "MandatoryUpdateDTO" : {
+        "properties" : {
+          "component" : {
+            "type" : "string"
+          },
+          "customer" : {
+            "type" : "string"
+          },
+          "dueDate" : {
+            "format" : "date-time",
+            "type" : "string"
+          },
+          "epicName" : {
+            "type" : "string"
+          },
+          "filter" : {
+            "$ref" : "#/components/schemas/MandatoryUpdateFilterDTO"
+          },
+          "issuePriority" : {
+            "type" : "string"
+          },
+          "notice" : {
+            "type" : "string"
+          },
+          "projectKey" : {
+            "type" : "string"
+          },
+          "version" : {
+            "type" : "string"
+          }
+        },
+        "required" : [ "component", "customer", "epicName", "filter", "notice", "projectKey", "version" ],
+        "type" : "object"
+      },
+      "MandatoryUpdateFilterDTO" : {
+        "properties" : {
+          "activeLinePeriod" : {
+            "format" : "int32",
+            "type" : "integer"
+          },
+          "excludeComponents" : {
+            "items" : {
+              "type" : "string"
+            },
+            "type" : "array",
+            "uniqueItems" : true
+          },
+          "excludeSystems" : {
+            "items" : {
+              "type" : "string"
+            },
+            "type" : "array",
+            "uniqueItems" : true
+          },
+          "excludeVersions" : {
+            "items" : {
+              "type" : "string"
+            },
+            "type" : "array",
+            "uniqueItems" : true
+          },
+          "isFullMatchSystems" : {
+            "type" : "boolean"
+          },
+          "startVersion" : {
+            "type" : "string"
+          }
+        },
+        "required" : [ "activeLinePeriod", "excludeComponents", "excludeSystems", "excludeVersions", "isFullMatchSystems" ],
+        "type" : "object"
+      },
+      "MandatoryUpdateResponseDTO" : {
+        "properties" : {
+          "builds" : {
+            "items" : {
+              "$ref" : "#/components/schemas/ShortBuildDTO"
+            },
+            "type" : "array"
+          },
+          "epicKey" : {
+            "type" : "string"
+          }
+        },
+        "required" : [ "builds" ],
+        "type" : "object"
+      },
+      "ShortBuildDTO" : {
+        "properties" : {
+          "buildParameters" : {
+            "$ref" : "#/components/schemas/BuildParameters"
+          },
+          "component" : {
+            "type" : "string"
+          },
+          "hotfix" : {
+            "type" : "boolean"
+          },
+          "lineVersion" : {
+            "type" : "string"
+          },
+          "status" : {
+            "enum" : [ "BUILD", "RC", "RELEASE" ],
+            "type" : "string"
+          },
+          "statusHistory" : {
+            "additionalProperties" : {
+              "format" : "date-time",
+              "type" : "string"
+            },
+            "type" : "object"
+          },
+          "version" : {
+            "type" : "string"
+          }
+        },
+        "required" : [ "buildParameters", "component", "hotfix", "status", "statusHistory", "version" ],
+        "type" : "object"
+      },
+      "VersionRange" : {
+        "properties" : {
+          "from" : {
+            "type" : "string"
+          },
+          "to" : {
+            "type" : "string"
+          }
+        },
+        "required" : [ "from", "to" ],
+        "type" : "object"
+      }
+    }
+  },
+  "info" : {
+    "title" : "OpenAPI definition",
+    "version" : "v0"
+  },
+  "openapi" : "3.0.1",
+  "paths" : {
+    "/rest/api/1/builds/component/{component}" : {
+      "get" : {
+        "operationId" : "getComponentBuilds",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "component",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "in" : "query",
+          "name" : "statuses",
+          "required" : false,
+          "schema" : {
+            "items" : {
+              "enum" : [ "BUILD", "RC", "RELEASE" ],
+              "type" : "string"
+            },
+            "type" : "array",
+            "uniqueItems" : true
+          }
+        }, {
+          "in" : "query",
+          "name" : "minors",
+          "required" : false,
+          "schema" : {
+            "items" : {
+              "type" : "string"
+            },
+            "type" : "array",
+            "uniqueItems" : true
+          }
+        }, {
+          "in" : "query",
+          "name" : "lines",
+          "required" : false,
+          "schema" : {
+            "items" : {
+              "type" : "string"
+            },
+            "type" : "array",
+            "uniqueItems" : true
+          }
+        }, {
+          "in" : "query",
+          "name" : "versions",
+          "required" : false,
+          "schema" : {
+            "items" : {
+              "type" : "string"
+            },
+            "type" : "array",
+            "uniqueItems" : true
+          }
+        }, {
+          "in" : "query",
+          "name" : "branchNames",
+          "required" : false,
+          "schema" : {
+            "items" : {
+              "type" : "string"
+            },
+            "type" : "array",
+            "uniqueItems" : true
+          }
+        }, {
+          "in" : "query",
+          "name" : "inReleaseBranch",
+          "required" : false,
+          "schema" : {
+            "type" : "boolean"
+          }
+        }, {
+          "in" : "query",
+          "name" : "descending",
+          "required" : false,
+          "schema" : {
+            "type" : "boolean"
+          }
+        }, {
+          "in" : "query",
+          "name" : "limit",
+          "required" : false,
+          "schema" : {
+            "format" : "int32",
+            "type" : "integer"
+          }
+        }, {
+          "in" : "query",
+          "name" : "maxAgeBuilds",
+          "required" : false,
+          "schema" : {
+            "format" : "int32",
+            "type" : "integer"
+          }
+        }, {
+          "in" : "query",
+          "name" : "javaVersions",
+          "required" : false,
+          "schema" : {
+            "items" : {
+              "type" : "string"
+            },
+            "type" : "array",
+            "uniqueItems" : true
+          }
+        }, {
+          "in" : "query",
+          "name" : "javaVersionPresent",
+          "required" : false,
+          "schema" : {
+            "type" : "boolean"
+          }
+        }, {
+          "in" : "query",
+          "name" : "mavenVersions",
+          "required" : false,
+          "schema" : {
+            "items" : {
+              "type" : "string"
+            },
+            "type" : "array",
+            "uniqueItems" : true
+          }
+        }, {
+          "in" : "query",
+          "name" : "mavenVersionPresent",
+          "required" : false,
+          "schema" : {
+            "type" : "boolean"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "items" : {
+                    "$ref" : "#/components/schemas/ShortBuildDTO"
+                  },
+                  "type" : "array"
+                }
+              }
+            },
+            "description" : "OK"
+          },
+          "400" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description" : "Bad Request"
+          },
+          "404" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description" : "Not Found"
+          },
+          "409" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description" : "Conflict"
+          },
+          "500" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description" : "Internal Server Error"
+          }
+        },
+        "tags" : [ "build-controller" ]
+      }
+    },
+    "/rest/api/1/builds/component/{component}/version/{version}" : {
+      "get" : {
+        "operationId" : "getBuild",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "component",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "in" : "path",
+          "name" : "version",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/BuildDTO"
+                }
+              }
+            },
+            "description" : "OK"
+          },
+          "400" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description" : "Bad Request"
+          },
+          "404" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description" : "Not Found"
+          },
+          "409" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description" : "Conflict"
+          },
+          "500" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description" : "Internal Server Error"
+          }
+        },
+        "tags" : [ "build-controller" ]
+      }
+    },
+    "/rest/api/1/builds/search-by-dependencies" : {
+      "post" : {
+        "operationId" : "searchByDependencies",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/BuildDependencySearchRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "items" : {
+                    "$ref" : "#/components/schemas/BuildDependencySearchResult"
+                  },
+                  "type" : "array"
+                }
+              }
+            },
+            "description" : "OK"
+          },
+          "400" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description" : "Bad Request"
+          },
+          "404" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description" : "Not Found"
+          },
+          "409" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description" : "Conflict"
+          },
+          "500" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description" : "Internal Server Error"
+          }
+        },
+        "tags" : [ "build-controller" ]
+      }
+    },
+    "/rest/api/1/issues/{issueKey}/releases" : {
+      "get" : {
+        "operationId" : "getIssueReleases",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "issueKey",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/IssueReleasesDTO"
+                }
+              }
+            },
+            "description" : "OK"
+          },
+          "400" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description" : "Bad Request"
+          },
+          "404" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description" : "Not Found"
+          },
+          "409" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description" : "Conflict"
+          },
+          "500" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description" : "Internal Server Error"
+          }
+        },
+        "tags" : [ "issue-controller" ]
+      }
+    },
+    "/rest/api/1/support/components" : {
+      "get" : {
+        "operationId" : "getComponents",
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "items" : {
+                    "$ref" : "#/components/schemas/ComponentDTO"
+                  },
+                  "type" : "array"
+                }
+              }
+            },
+            "description" : "OK"
+          },
+          "400" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description" : "Bad Request"
+          },
+          "404" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description" : "Not Found"
+          },
+          "409" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description" : "Conflict"
+          },
+          "500" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description" : "Internal Server Error"
+          }
+        },
+        "tags" : [ "support-controller" ]
+      }
+    },
+    "/rest/api/1/support/components/{component}" : {
+      "get" : {
+        "operationId" : "getComponent",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "component",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ComponentDTO"
+                }
+              }
+            },
+            "description" : "OK"
+          },
+          "400" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description" : "Bad Request"
+          },
+          "404" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description" : "Not Found"
+          },
+          "409" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description" : "Conflict"
+          },
+          "500" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description" : "Internal Server Error"
+          }
+        },
+        "tags" : [ "support-controller" ]
+      },
+      "put" : {
+        "operationId" : "updateComponent",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "component",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/ComponentDTO"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ComponentDTO"
+                }
+              }
+            },
+            "description" : "OK"
+          },
+          "400" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description" : "Bad Request"
+          },
+          "404" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description" : "Not Found"
+          },
+          "409" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description" : "Conflict"
+          },
+          "500" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description" : "Internal Server Error"
+          }
+        },
+        "tags" : [ "support-controller" ]
+      }
+    },
+    "/rest/api/1/utils/mandatory-update" : {
+      "post" : {
+        "operationId" : "createMandatoryUpdate",
+        "parameters" : [ {
+          "in" : "query",
+          "name" : "dryRun",
+          "required" : false,
+          "schema" : {
+            "default" : true,
+            "type" : "boolean"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/MandatoryUpdateDTO"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/MandatoryUpdateResponseDTO"
+                }
+              }
+            },
+            "description" : "OK"
+          },
+          "400" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description" : "Bad Request"
+          },
+          "404" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description" : "Not Found"
+          },
+          "409" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description" : "Conflict"
+          },
+          "500" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description" : "Internal Server Error"
+          }
+        },
+        "tags" : [ "utility-controller" ]
+      }
+    }
+  },
+  "servers" : [ {
+    "description" : "Generated server url",
+    "url" : "http://localhost"
+  } ]
+}
