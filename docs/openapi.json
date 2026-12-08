@@ -116,82 +116,6 @@
         "required" : [ "component", "dependencies", "hotfix", "status", "version" ],
         "type" : "object"
       },
-      "BuildFilterDTO" : {
-        "properties" : {
-          "branchNames" : {
-            "items" : {
-              "type" : "string"
-            },
-            "type" : "array",
-            "uniqueItems" : true
-          },
-          "descending" : {
-            "type" : "boolean"
-          },
-          "inReleaseBranch" : {
-            "type" : "boolean"
-          },
-          "javaVersionPresent" : {
-            "type" : "boolean"
-          },
-          "javaVersions" : {
-            "items" : {
-              "type" : "string"
-            },
-            "type" : "array",
-            "uniqueItems" : true
-          },
-          "limit" : {
-            "format" : "int32",
-            "type" : "integer"
-          },
-          "lines" : {
-            "items" : {
-              "type" : "string"
-            },
-            "type" : "array",
-            "uniqueItems" : true
-          },
-          "mavenVersionPresent" : {
-            "type" : "boolean"
-          },
-          "mavenVersions" : {
-            "items" : {
-              "type" : "string"
-            },
-            "type" : "array",
-            "uniqueItems" : true
-          },
-          "maxAgeBuilds" : {
-            "format" : "int32",
-            "type" : "integer"
-          },
-          "minors" : {
-            "items" : {
-              "type" : "string"
-            },
-            "type" : "array",
-            "uniqueItems" : true
-          },
-          "statuses" : {
-            "items" : {
-              "enum" : [ "BUILD", "RC", "RELEASE" ],
-              "type" : "string"
-            },
-            "type" : "array",
-            "uniqueItems" : true
-          },
-          "versions" : {
-            "items" : {
-              "type" : "string"
-            },
-            "type" : "array",
-            "uniqueItems" : true
-          }
-        },
-        "required" : [ "branchNames", "descending", "javaVersions", "lines", "mavenVersions", "minors", "statuses", "versions" ],
-        "type" : "object"
-      },
       "BuildParameters" : {
         "properties" : {
           "javaVersion" : {
@@ -435,10 +359,125 @@
           }
         }, {
           "in" : "query",
-          "name" : "filter",
-          "required" : true,
+          "name" : "statuses",
+          "required" : false,
           "schema" : {
-            "$ref" : "#/components/schemas/BuildFilterDTO"
+            "items" : {
+              "enum" : [ "BUILD", "RC", "RELEASE" ],
+              "type" : "string"
+            },
+            "type" : "array",
+            "uniqueItems" : true
+          }
+        }, {
+          "in" : "query",
+          "name" : "minors",
+          "required" : false,
+          "schema" : {
+            "items" : {
+              "type" : "string"
+            },
+            "type" : "array",
+            "uniqueItems" : true
+          }
+        }, {
+          "in" : "query",
+          "name" : "lines",
+          "required" : false,
+          "schema" : {
+            "items" : {
+              "type" : "string"
+            },
+            "type" : "array",
+            "uniqueItems" : true
+          }
+        }, {
+          "in" : "query",
+          "name" : "versions",
+          "required" : false,
+          "schema" : {
+            "items" : {
+              "type" : "string"
+            },
+            "type" : "array",
+            "uniqueItems" : true
+          }
+        }, {
+          "in" : "query",
+          "name" : "branchNames",
+          "required" : false,
+          "schema" : {
+            "items" : {
+              "type" : "string"
+            },
+            "type" : "array",
+            "uniqueItems" : true
+          }
+        }, {
+          "in" : "query",
+          "name" : "inReleaseBranch",
+          "required" : false,
+          "schema" : {
+            "type" : "boolean"
+          }
+        }, {
+          "in" : "query",
+          "name" : "descending",
+          "required" : false,
+          "schema" : {
+            "type" : "boolean"
+          }
+        }, {
+          "in" : "query",
+          "name" : "limit",
+          "required" : false,
+          "schema" : {
+            "format" : "int32",
+            "type" : "integer"
+          }
+        }, {
+          "in" : "query",
+          "name" : "maxAgeBuilds",
+          "required" : false,
+          "schema" : {
+            "format" : "int32",
+            "type" : "integer"
+          }
+        }, {
+          "in" : "query",
+          "name" : "javaVersions",
+          "required" : false,
+          "schema" : {
+            "items" : {
+              "type" : "string"
+            },
+            "type" : "array",
+            "uniqueItems" : true
+          }
+        }, {
+          "in" : "query",
+          "name" : "javaVersionPresent",
+          "required" : false,
+          "schema" : {
+            "type" : "boolean"
+          }
+        }, {
+          "in" : "query",
+          "name" : "mavenVersions",
+          "required" : false,
+          "schema" : {
+            "items" : {
+              "type" : "string"
+            },
+            "type" : "array",
+            "uniqueItems" : true
+          }
+        }, {
+          "in" : "query",
+          "name" : "mavenVersionPresent",
+          "required" : false,
+          "schema" : {
+            "type" : "boolean"
           }
         } ],
         "responses" : {
