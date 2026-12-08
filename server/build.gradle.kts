@@ -104,7 +104,8 @@ val openApiSpecCheck by tasks.registering(Test::class) {
     classpath = testSourceSet.runtimeClasspath
     filter { includeTestsMatching(openApiSpecTestClass) }
     systemProperty("openapi.spec.file", File(rootDir, "docs/openapi.json").path)
-    systemProperty("openapi.spec.update", providers.gradleProperty("updateSpec").isPresent.toString())
+    val updateSpec = providers.gradleProperty("updateSpec").orNull
+    systemProperty("openapi.spec.update", (updateSpec != null && updateSpec != "false").toString())
     // the withType<Test> blocks above wired docker/okd into every Test task, this one needs none of it
     setDependsOn(emptyList<Any>())
     setFinalizedBy(emptyList<Any>())

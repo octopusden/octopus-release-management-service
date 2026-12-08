@@ -26,9 +26,14 @@ import java.io.File
  * Guards the committed OpenAPI spec (docs/openapi.json), which the rest-api-lint CI job lints.
  * Runs as the `openApiSpecCheck` task, not in `test`: it is a controller slice with no Spring Cloud,
  * Jira or mockserver, so it needs no docker. Regenerate the file with `-PupdateSpec`.
+ *
+ * No `controllers` list: the slice loads every controller, so a new one cannot bypass this check
+ * (one whose service is not a @MockBean here fails the context instead).
+ * The springdoc auto-configurations below are copied by hand. Adding spring-security, Pageable/Sort
+ * parameters, springdoc.* properties or an OpenAPI customizer bean changes the served spec but not
+ * this one: extend the list then.
  */
 @WebMvcTest(
-    controllers = [BuildController::class, IssueController::class, SupportController::class, UtilityController::class],
     properties = ["spring.cloud.config.enabled=false", "spring.cloud.bootstrap.enabled=false"],
 )
 @ImportAutoConfiguration(
@@ -80,7 +85,8 @@ class OpenApiSpecTest {
         val tree = mapper.readValue<MutableMap<String, Any?>>(body)
         // springdoc derives servers[].url from the request, so pin it
         tree["servers"] = listOf(mapOf("url" to "http://localhost", "description" to "Generated server url"))
-        val actual = mapper.writerWithDefaultPrettyPrinter().writeValueAsString(tree) + "\n"
+        // the pretty printer uses the platform line separator; the committed file is LF
+        val actual = mapper.writerWithDefaultPrettyPrinter().writeValueAsString(tree).replace("\r\n", "\n") + "\n"
 
         val file = File(System.getProperty("openapi.spec.file"))
         if (System.getProperty("openapi.spec.update") == "true") {

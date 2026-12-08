@@ -11,9 +11,9 @@
         <error line="48" column="24" source="standard:wrapping" />
         <error line="51" column="80" source="standard:trailing-comma-on-call-site" />
         <error line="52" column="9" source="standard:wrapping" />
-        <error line="147" column="20" source="standard:argument-list-wrapping" />
-        <error line="147" column="141" source="standard:max-line-length" />
-        <error line="147" column="147" source="standard:argument-list-wrapping" />
+        <error line="148" column="20" source="standard:argument-list-wrapping" />
+        <error line="148" column="141" source="standard:max-line-length" />
+        <error line="148" column="147" source="standard:argument-list-wrapping" />
     </file>
     <file name="src/main/kotlin/org/octopusden/octopus/releasemanagementservice/actuator/LegacyRelengIndicator.kt">
         <error line="10" column="55" source="standard:trailing-comma-on-declaration-site" />
