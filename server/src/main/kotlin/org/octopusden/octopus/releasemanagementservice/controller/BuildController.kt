@@ -32,7 +32,7 @@ class BuildController(private val buildService: BuildService) {
 
     @GetMapping("component/{component}/version/{version}", produces = [MediaType.APPLICATION_JSON_VALUE])
     fun getBuild(@PathVariable("component") component: String, @PathVariable("version") version: String): BuildDTO {
-        log.info("Get build '{}:{}'", component, version)
+        log.info("Get build '{}:{}'", component.forLog(), version.forLog())
         return buildService.getBuild(component, version)
     }
 
@@ -40,7 +40,7 @@ class BuildController(private val buildService: BuildService) {
     fun searchByDependencies(
         @Valid @RequestBody request: BuildDependencySearchRequest,
     ): Collection<BuildDependencySearchResult> {
-        log.info("Search builds by dependencies request: '{}'", request)
+        log.info("Search builds by dependencies request: '{}'", request.forLog())
         return buildService.searchBuildsByDependencies(request)
     }
 
