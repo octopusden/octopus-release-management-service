@@ -87,6 +87,43 @@ when ("testPlatform".getExt()) {
     }
 }
 
+// The committed OpenAPI spec guard. A controller slice, so it needs none of the docker/okd wiring
+// above; it is split out of `test` (which has that wiring) and runs from `check` / `build`.
+// `-PupdateSpec` rewrites docs/openapi.json instead of only comparing against it.
+val openApiSpecTestClass = "org.octopusden.octopus.releasemanagementservice.controller.OpenApiSpecTest"
+
+tasks.test {
+    filter { excludeTestsMatching(openApiSpecTestClass) }
+}
+
+val openApiSpecCheck by tasks.registering(Test::class) {
+    description = "Fails when docs/openapi.json differs from the spec springdoc generates."
+    group = "verification"
+    val testSourceSet = sourceSets.test.get()
+    testClassesDirs = testSourceSet.output.classesDirs
+    classpath = testSourceSet.runtimeClasspath
+    filter { includeTestsMatching(openApiSpecTestClass) }
+    systemProperty("openapi.spec.file", File(rootDir, "docs/openapi.json").path)
+    val updateSpec = providers.gradleProperty("updateSpec").orNull
+    systemProperty("openapi.spec.update", (updateSpec != null && updateSpec != "false").toString())
+    // the withType<Test> blocks above wired docker/okd into every Test task, this one needs none of it
+    setDependsOn(emptyList<Any>())
+    setFinalizedBy(emptyList<Any>())
+    dependsOn(tasks.testClasses)
+    outputs.upToDateWhen { false }
+}
+
+tasks.check {
+    dependsOn(openApiSpecCheck)
+}
+
+// No coverage agent for this slice: it adds nothing to coverage, and with `-x test` the root build disables
+// the kover tasks that produce the agent jar. Kover attaches its provider in afterEvaluate, so drop it after.
+// This drops every JVM argument provider of this task, not only Kover's: one added later is silently removed here.
+afterEvaluate {
+    openApiSpecCheck.configure { jvmArgumentProviders.clear() }
+}
+
 docker {
     springBootApplication {
         baseImage.set("${"dockerRegistry".getExt()}/eclipse-temurin:21-jdk")
