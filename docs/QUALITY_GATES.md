@@ -50,7 +50,7 @@ Technical debt register for code references (`TD-xxx`):
 
 PR merge is gated by the **`gate/merge`** check published by
 `.github/workflows/merge-gate.yml`. This workflow fans out to three reusable
-workflows from `octopusden/octopus-base@v2.3.4` and this repository's
+workflows from `octopusden/octopus-base@v3.0.2` and this repository's
 `rest-api-lint.yml`, and aggregates their results via the shared `merge-gate`
 composite action.
 

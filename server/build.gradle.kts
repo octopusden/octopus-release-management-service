@@ -119,6 +119,7 @@ tasks.check {
 
 // No coverage agent for this slice: it adds nothing to coverage, and with `-x test` the root build disables
 // the kover tasks that produce the agent jar. Kover attaches its provider in afterEvaluate, so drop it after.
+// This drops every JVM argument provider of this task, not only Kover's: one added later is silently removed here.
 afterEvaluate {
     openApiSpecCheck.configure { jvmArgumentProviders.clear() }
 }
