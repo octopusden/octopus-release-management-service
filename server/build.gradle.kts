@@ -4,6 +4,7 @@ import com.avast.gradle.dockercompose.ComposeExtension
 plugins {
     id("org.springframework.boot")
     id("org.jetbrains.kotlin.plugin.spring")
+    id("org.jetbrains.kotlin.plugin.jpa")
     id("com.avast.gradle.docker-compose")
     id("com.bmuschko.docker-spring-boot-application")
     id("org.octopusden.octopus.oc-template")
@@ -65,7 +66,7 @@ when ("testPlatform".getExt()) {
             port.set(80)
             dependsOn("ocCreate")
         }
-        tasks.withType<Test> {
+        tasks.named<Test>("test") {
             systemProperties["test.mockserver-host"] = ocTemplate.getOkdHost("mockserver")
             dependsOn("migrateMockData")
             finalizedBy("ocLogs", "ocDelete")
@@ -79,7 +80,7 @@ when ("testPlatform".getExt()) {
             port.set(mockserverPort)
             dependsOn("composeUp")
         }
-        tasks.withType<Test> {
+        tasks.named<Test>("test") {
             systemProperties["test.mockserver-host"] = "localhost:$mockserverPort"
             dependsOn("migrateMockData")
             finalizedBy("composeLogs", "composeDown")
@@ -103,6 +104,8 @@ dependencyManagement {
     imports {
         mavenBom("org.springframework.boot:spring-boot-dependencies:${properties["spring-boot.version"]}")
         mavenBom("org.springframework.cloud:spring-cloud-dependencies:${properties["spring-cloud.version"]}")
+        // Overrides the Boot 3.2.2 BOM's Testcontainers 1.19.3 (see gradle.properties).
+        mavenBom("org.testcontainers:testcontainers-bom:${properties["testcontainers.version"]}")
     }
 }
 
@@ -127,8 +130,14 @@ dependencies {
     implementation("org.springframework.boot:spring-boot-starter-aop")
     implementation("org.springdoc:springdoc-openapi-starter-webmvc-ui:${properties["springdoc-openapi.version"]}")
     runtimeOnly("io.micrometer:micrometer-registry-prometheus")
+    // Persistence layer, gated by release-management.db.enabled (application.yml, DatabaseConfig):
+    implementation("org.springframework.boot:spring-boot-starter-data-jpa")
+    implementation("org.flywaydb:flyway-core")
+    runtimeOnly("org.postgresql:postgresql")
+    runtimeOnly("com.h2database:h2")
     testImplementation("org.springframework.boot:spring-boot-starter-test")
     testImplementation("org.mockito.kotlin:mockito-kotlin:${properties["mockito-kotlin.version"]}")
+    testImplementation("org.testcontainers:postgresql")
     testImplementation(project(":test-common"))
     // Gradle no longer puts the JUnit Platform launcher on the test runtime classpath itself.
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")
@@ -136,4 +145,33 @@ dependencies {
 
 configurations.all {
     exclude("commons-logging", "commons-logging")
+}
+
+// The `test` task stays the stateless controller suite: DB integration tests are tagged
+// "integration" and run only in `dbTest`, so they never depend on the mockserver stack.
+tasks.named<Test>("test") {
+    useJUnitPlatform { excludeTags("integration") }
+}
+
+// DB integration tests: Testcontainers Postgres, Flyway V1, Hibernate schema validate. Not
+// wired to `build`/`check` (needs Docker); run explicitly or from the CI job.
+val dbTest by tasks.registering(Test::class) {
+    group = "verification"
+    description = "DB integration tests: Testcontainers Postgres, Flyway V1, Hibernate schema validate."
+    val testSourceSet = sourceSets.test.get()
+    testClassesDirs = testSourceSet.output.classesDirs
+    classpath = testSourceSet.runtimeClasspath
+    useJUnitPlatform { includeTags("integration") }
+    shouldRunAfter(tasks.named("test"))
+    // dbTest does not start mockserver, but application-test.yml references ${test.mockserver-host};
+    // supply a placeholder since the upstream BuildService is @MockBean'd in these tests.
+    systemProperty("test.mockserver-host", "localhost:${"testMockserverPort".getExt()}")
+    // Testcontainers reads its configuration from environment variables (System.getenv()),
+    // not JVM system properties: see TestcontainersConfiguration#getConfigurable. The prefix
+    // routes Hub image pulls through the configured Docker registry (docker.io locally,
+    // docker.artifactory.openintegration.inc on CI).
+    environment("TESTCONTAINERS_HUB_IMAGE_NAME_PREFIX", "${"dockerRegistry".getExt()}/")
+    // Ryuk is unreliable on the CI agents (docker socket quirks); the tests stop their
+    // containers via JVM shutdown hooks instead.
+    environment("TESTCONTAINERS_RYUK_DISABLED", "true")
 }

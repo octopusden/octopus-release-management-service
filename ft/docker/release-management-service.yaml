@@ -1,3 +1,6 @@
+# Base FT configuration (applies to any profile the FT harnesses run with): the persistence
+# layer stays off and the DataSource/JPA/Flyway auto-configurations are excluded, so the service
+# starts stateless without a database.
 releng:
   url: http://${TEST_MOCKSERVER_HOST}
 
@@ -18,3 +21,45 @@ management:
 logging:
   level:
     org.octopusden.octopus.releasemanagement.controller: trace
+
+---
+# No database (any profile except ft-db, e.g. the OKD FT harness that runs with `dev`):
+# keep the service stateless.
+spring:
+  config:
+    activate:
+      on-profile: "!ft-db"
+  autoconfigure:
+    exclude:
+      - org.springframework.boot.autoconfigure.jdbc.DataSourceAutoConfiguration
+      - org.springframework.boot.autoconfigure.orm.jpa.HibernateJpaAutoConfiguration
+      - org.springframework.boot.autoconfigure.data.jpa.JpaRepositoriesAutoConfiguration
+      - org.springframework.boot.autoconfigure.flyway.FlywayAutoConfiguration
+
+release-management:
+  db:
+    enabled: false
+
+---
+# Docker FT runs the service with SPRING_PROFILES_ACTIVE=ft,ft-db: PostgreSQL comes from the
+# compose file, Flyway applies V1 and Hibernate validates the entities against it.
+spring:
+  config:
+    activate:
+      on-profile: ft-db
+  datasource:
+    url: jdbc:postgresql://postgres:5432/release_management_service
+    username: release_management_service
+    password: release_management_service
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: validate
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    baseline-on-migrate: true
+
+release-management:
+  db:
+    enabled: true

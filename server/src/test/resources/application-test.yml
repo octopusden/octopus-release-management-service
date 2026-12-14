@@ -15,6 +15,22 @@ management:
       exposure:
         include: health, env, metrics, threaddump, heapdump, info, configprops, prometheus, loggers
 
+# Stateless test profile: the regular `test` task runs without a database. The persistence layer
+# stays off and the DataSource/JPA/Flyway auto-configurations are excluded, so the context starts
+# with no datasource. DB integration tests (the `dbTest` task) undo this block through
+# @DynamicPropertySource.
+spring:
+  autoconfigure:
+    exclude:
+      - org.springframework.boot.autoconfigure.jdbc.DataSourceAutoConfiguration
+      - org.springframework.boot.autoconfigure.orm.jpa.HibernateJpaAutoConfiguration
+      - org.springframework.boot.autoconfigure.data.jpa.JpaRepositoriesAutoConfiguration
+      - org.springframework.boot.autoconfigure.flyway.FlywayAutoConfiguration
+
+release-management:
+  db:
+    enabled: false
+
 logging:
   level:
     org.octopusden.octopus.releasemanagementservice.*: trace

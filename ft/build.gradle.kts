@@ -460,6 +460,9 @@ val ft by tasks.creating(Test::class) {
             systemProperties["test.release-management-host"] = "localhost:8080"
             systemProperties["test.release-management-host-for-teamcity"] = "release-management-service:8080"
             systemProperties["test.teamcity-2022-host"] = "localhost:8111"
+            // The e2e status endpoints exist only when the service runs with the ft-db profile
+            // (docker compose); the OKD harness runs the service stateless (profile `dev`).
+            systemProperties["test.e2e-enabled"] = "true"
             dependsOn("migrateMockData")
             if (isTeamCityDockerBuild) {
                 finalizedBy("composeLogs", "ftServerCoverageReport", "ftServerCoverageVerify")

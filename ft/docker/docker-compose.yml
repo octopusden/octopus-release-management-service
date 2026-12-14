@@ -12,7 +12,7 @@ services:
       - ${FT_SERVER_JACOCO_OUTPUT_DIR}:/jacoco-output
     environment:
       - SPRING_CONFIG_ADDITIONAL_LOCATION=/
-      - SPRING_PROFILES_ACTIVE=ft
+      - SPRING_PROFILES_ACTIVE=ft,ft-db
       - SPRING_CLOUD_CONFIG_ENABLED=false
       - TEST_MOCKSERVER_HOST=${TEST_MOCKSERVER_HOST}
       - TEST_COMPONENTS_REGISTRY_HOST=${TEST_COMPONENTS_REGISTRY_HOST}
@@ -20,6 +20,25 @@ services:
       # current server image ENTRYPOINT starts a single JVM process only.
       # If startup switches to a multi-JVM wrapper, move -javaagent to the app JVM args.
       - JAVA_TOOL_OPTIONS=-javaagent:/opt/coverage/jacocoagent.jar=destfile=/jacoco-output/ft-server.exec,append=false,output=file
+    # Start order only (plain list form): the JVM boot of the service is far slower than
+    # PostgreSQL's readiness, so Flyway never races the database.
+    depends_on:
+      - postgres
+
+  postgres:
+    container_name: release-management-service-ft-postgres
+    image: ${POSTGRES_IMAGE:-${DOCKER_REGISTRY}/library/postgres:16}
+    environment:
+      - POSTGRES_DB=release_management_service
+      - POSTGRES_USER=release_management_service
+      - POSTGRES_PASSWORD=release_management_service
+    volumes:
+      - release_management_service_postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U release_management_service -d release_management_service"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
 
   mockserver:
     container_name: release-management-service-ft-mockserver
@@ -60,3 +79,6 @@ services:
     privileged: true
     volumes:
       - ./buildAgent.properties:/data/teamcity_agent/conf/buildAgent.properties
+
+volumes:
+  release_management_service_postgres_data:

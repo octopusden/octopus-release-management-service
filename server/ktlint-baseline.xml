@@ -2,18 +2,18 @@
 <baseline version="1.0">
     <file name="build.gradle.kts">
         <error line="1" column="1" source="standard:import-ordering" />
-        <error line="22" column="48" source="standard:chain-method-continuation" />
-        <error line="22" column="82" source="standard:chain-method-continuation" />
-        <error line="22" column="94" source="standard:paren-spacing" />
-        <error line="31" column="68" source="standard:trailing-comma-on-call-site" />
-        <error line="32" column="10" source="standard:trailing-comma-on-call-site" />
-        <error line="42" column="64" source="standard:curly-spacing" />
-        <error line="48" column="24" source="standard:wrapping" />
-        <error line="51" column="80" source="standard:trailing-comma-on-call-site" />
-        <error line="52" column="9" source="standard:wrapping" />
-        <error line="112" column="20" source="standard:argument-list-wrapping" />
-        <error line="112" column="141" source="standard:max-line-length" />
-        <error line="112" column="147" source="standard:argument-list-wrapping" />
+        <error line="23" column="48" source="standard:chain-method-continuation" />
+        <error line="23" column="82" source="standard:chain-method-continuation" />
+        <error line="23" column="94" source="standard:paren-spacing" />
+        <error line="32" column="68" source="standard:trailing-comma-on-call-site" />
+        <error line="33" column="10" source="standard:trailing-comma-on-call-site" />
+        <error line="43" column="64" source="standard:curly-spacing" />
+        <error line="49" column="24" source="standard:wrapping" />
+        <error line="52" column="80" source="standard:trailing-comma-on-call-site" />
+        <error line="53" column="9" source="standard:wrapping" />
+        <error line="115" column="20" source="standard:argument-list-wrapping" />
+        <error line="115" column="141" source="standard:max-line-length" />
+        <error line="115" column="147" source="standard:argument-list-wrapping" />
     </file>
     <file name="src/main/kotlin/org/octopusden/octopus/releasemanagementservice/actuator/LegacyRelengIndicator.kt">
         <error line="10" column="55" source="standard:trailing-comma-on-declaration-site" />
@@ -90,6 +90,12 @@
     <file name="src/main/kotlin/org/octopusden/octopus/releasemanagementservice/legacy/LegacyRelengProperties.kt">
         <error line="6" column="35" source="standard:class-signature" />
         <error line="6" column="50" source="standard:class-signature" />
+    </file>
+    <file name="src/main/kotlin/org/octopusden/octopus/releasemanagementservice/repository/BuildRepository.kt">
+        <error line="8" column="9" source="standard:function-naming" />
+    </file>
+    <file name="src/main/kotlin/org/octopusden/octopus/releasemanagementservice/repository/E2eStatusRepository.kt">
+        <error line="11" column="9" source="standard:function-naming" />
     </file>
     <file name="src/main/kotlin/org/octopusden/octopus/releasemanagementservice/service/BuildService.kt">
         <error line="3" column="1" source="standard:import-ordering" />

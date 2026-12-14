@@ -1,0 +1,23 @@
+# Local development against a dedicated PostgreSQL (see server/docker/docker-compose.local-postgres.yml
+# and docs/deployment/local-postgres.md). Activate with SPRING_PROFILES_ACTIVE=dev,dev-db on top of
+# the dev profile; the values must match the local compose environment.
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/release_management_service
+    username: release_management_service
+    password: release_management_service
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: false
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    # Dev-only convenience: allows starting against an existing non-empty database that has no
+    # Flyway history table yet. Never enable this in qa/prod.
+    baseline-on-migrate: true
+
+release-management:
+  db:
+    enabled: true

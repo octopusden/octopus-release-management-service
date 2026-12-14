@@ -18,6 +18,7 @@ import org.octopusden.octopus.releasemanagementservice.client.common.dto.BuildDe
 import org.octopusden.octopus.releasemanagementservice.client.common.dto.BuildFilterDTO
 import org.octopusden.octopus.releasemanagementservice.client.common.dto.BuildDependencySearchResult
 import org.octopusden.octopus.releasemanagementservice.client.common.dto.ComponentDTO
+import org.octopusden.octopus.releasemanagementservice.client.common.dto.E2EStatusDTO
 import org.octopusden.octopus.releasemanagementservice.client.common.dto.IssueReleasesDTO
 import org.octopusden.octopus.releasemanagementservice.client.common.dto.MandatoryUpdateDTO
 import org.octopusden.octopus.releasemanagementservice.client.common.dto.MandatoryUpdateResponseDTO
@@ -25,6 +26,7 @@ import org.octopusden.octopus.releasemanagementservice.client.common.dto.Service
 import org.octopusden.octopus.releasemanagementservice.client.common.dto.ShortBuildDTO
 import java.util.concurrent.TimeUnit
 
+@Suppress("TooManyFunctions")
 class ClassicReleaseManagementServiceClient(
     apiParametersProvider: ReleaseManagementServiceClientParametersProvider,
     private val mapper: ObjectMapper,
@@ -52,6 +54,17 @@ class ClassicReleaseManagementServiceClient(
         component: String,
         version: String,
     ): BuildDTO = client.getBuild(component, version)
+
+    override fun setE2eStatus(
+        component: String,
+        version: String,
+        status: Boolean,
+    ): E2EStatusDTO = client.setE2eStatus(component, version, status)
+
+    override fun getE2eStatus(
+        component: String,
+        version: String,
+    ): E2EStatusDTO = client.getE2eStatus(component, version)
 
     override fun searchBuildsByDependencies(request: BuildDependencySearchRequest): Collection<BuildDependencySearchResult> =
         client.searchBuildsByDependencies(request)
