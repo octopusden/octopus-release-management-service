@@ -5,6 +5,7 @@ pluginManagement {
         val kotlinPluginVersion = providers.gradleProperty("kotlin-plugin.version").get()
         kotlin("jvm") version kotlinPluginVersion
         kotlin("plugin.spring") version kotlinPluginVersion
+        kotlin("plugin.jpa") version kotlinPluginVersion
         id("com.avast.gradle.docker-compose") version (extra["docker-compose-plugin.version"] as String)
         id("com.bmuschko.docker-spring-boot-application") version (extra["bmuschko-docker-plugin.version"] as String)
         id("io.github.gradle-nexus.publish-plugin") version "2.0.0" apply false

@@ -1,0 +1,26 @@
+version: '3'
+
+# Local development database for the dev-db profile (server/dev/application-dev-db.yml).
+# Keep separate from docker-compose.yml (that one is the mockserver stack for the test task).
+# Usage: docker-compose -f docker-compose.local-postgres.yml --env-file .env.local-postgres up -d
+# See docs/deployment/local-postgres.md.
+services:
+  postgres:
+    container_name: release-management-service-postgres
+    image: ${POSTGRES_IMAGE:-postgres:16}
+    environment:
+      - POSTGRES_DB=${RELEASE_MANAGEMENT_SERVICE_DB_NAME:-release_management_service}
+      - POSTGRES_USER=${RELEASE_MANAGEMENT_SERVICE_DB_USER:-release_management_service}
+      - POSTGRES_PASSWORD=${RELEASE_MANAGEMENT_SERVICE_DB_PASSWORD:-release_management_service}
+    ports:
+      - "${RELEASE_MANAGEMENT_SERVICE_DB_PORT:-5432}:5432"
+    volumes:
+      - release_management_service_postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${RELEASE_MANAGEMENT_SERVICE_DB_USER:-release_management_service}"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  release_management_service_postgres_data:

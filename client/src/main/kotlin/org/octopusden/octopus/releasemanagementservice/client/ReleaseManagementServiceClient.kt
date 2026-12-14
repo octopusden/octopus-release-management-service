@@ -9,12 +9,14 @@ import org.octopusden.octopus.releasemanagementservice.client.common.dto.BuildDe
 import org.octopusden.octopus.releasemanagementservice.client.common.dto.BuildFilterDTO
 import org.octopusden.octopus.releasemanagementservice.client.common.dto.BuildDependencySearchResult
 import org.octopusden.octopus.releasemanagementservice.client.common.dto.ComponentDTO
+import org.octopusden.octopus.releasemanagementservice.client.common.dto.E2EStatusDTO
 import org.octopusden.octopus.releasemanagementservice.client.common.dto.IssueReleasesDTO
 import org.octopusden.octopus.releasemanagementservice.client.common.dto.MandatoryUpdateDTO
 import org.octopusden.octopus.releasemanagementservice.client.common.dto.MandatoryUpdateResponseDTO
 import org.octopusden.octopus.releasemanagementservice.client.common.dto.ServiceInfoDTO
 import org.octopusden.octopus.releasemanagementservice.client.common.dto.ShortBuildDTO
 
+@Suppress("TooManyFunctions")
 interface ReleaseManagementServiceClient {
     @RequestLine("GET /actuator/info")
     fun getServiceInfo(): ServiceInfoDTO
@@ -30,6 +32,19 @@ interface ReleaseManagementServiceClient {
         @Param("component") component: String,
         @Param("version") version: String,
     ): BuildDTO
+
+    @RequestLine("POST /rest/api/1/e2e/component/{component}/version/{version}/status/{status}")
+    fun setE2eStatus(
+        @Param("component") component: String,
+        @Param("version") version: String,
+        @Param("status") status: Boolean,
+    ): E2EStatusDTO
+
+    @RequestLine("GET /rest/api/1/e2e/component/{component}/version/{version}/status")
+    fun getE2eStatus(
+        @Param("component") component: String,
+        @Param("version") version: String,
+    ): E2EStatusDTO
 
     @RequestLine("POST /rest/api/1/builds/search-by-dependencies")
     @Headers("Content-Type: application/json")
