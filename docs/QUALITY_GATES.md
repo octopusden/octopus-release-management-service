@@ -50,8 +50,9 @@ Technical debt register for code references (`TD-xxx`):
 
 PR merge is gated by the **`gate/merge`** check published by
 `.github/workflows/merge-gate.yml`. This workflow fans out to three reusable
-workflows from `octopusden/octopus-base@v2.3.4` and aggregates their results
-via the shared `merge-gate` composite action.
+workflows from `octopusden/octopus-base@v3.0.2` and this repository's
+`rest-api-lint.yml`, and aggregates their results via the shared `merge-gate`
+composite action.
 
 - `.github/workflows/merge-gate.yml` — **PR-time entry point** (triggers on `pull_request`)
   - Calls `build.yml` → `common-java-gradle-build.yml` (compile + unit tests)
@@ -63,6 +64,11 @@ via the shared `merge-gate` composite action.
     - `security/codeql` (blocking — findings addressed via GitHub Code Scanning)
     - `security/trivy` (blocking)
     - `security/dependency-check` (currently disabled via `enable-dependency-check: false`)
+  - Calls `rest-api-lint.yml`: Spectral lints the committed `docs/openapi.json` against the
+    [Octopus REST API Guidelines](https://github.com/octopusden/octopus-base/blob/main/docs/Octopus%20REST%20API%20Guidelines.md)
+    with the ruleset pinned in `.spectral.yaml` (blocking at `warn`). The `openApiSpecCheck`
+    task (part of `check` and `build`) fails when that file differs from what springdoc
+    generates; regenerate it with `./gradlew :release-management-service:openApiSpecCheck -PupdateSpec`.
   - `gate/merge` job — fails unless every dependency reports `success`
 
 - `.github/workflows/quality.yml` — also runs on `push: [main]` and `workflow_dispatch`
