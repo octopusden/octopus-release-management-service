@@ -128,7 +128,7 @@ octopusQuality {
         // plugin does not override consumer kover config, only aggregates tasks.
         enabled.set(true)
     }
-    excludeProjects("test-common", "ft")
+    excludeProjects(":test-common", ":ft")
 }
 
 dependencyCheck {
