@@ -168,8 +168,7 @@ val dbTest by tasks.registering(Test::class) {
     systemProperty("test.mockserver-host", "localhost:${"testMockserverPort".getExt()}")
     // Testcontainers reads its configuration from environment variables (System.getenv()),
     // not JVM system properties: see TestcontainersConfiguration#getConfigurable. The prefix
-    // routes Hub image pulls through the configured Docker registry (docker.io locally,
-    // docker.artifactory.openintegration.inc on CI).
+    // routes Hub image pulls through the configured Docker registry
     environment("TESTCONTAINERS_HUB_IMAGE_NAME_PREFIX", "${"dockerRegistry".getExt()}/")
     // Ryuk is unreliable on the CI agents (docker socket quirks); the tests stop their
     // containers via JVM shutdown hooks instead.
