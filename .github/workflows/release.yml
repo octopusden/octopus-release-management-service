@@ -6,12 +6,13 @@ on:
 
 jobs:
   build:
-    uses: octopusden/octopus-base/.github/workflows/common-java-gradle-release.yml@v3.2.0
+    uses: octopusden/octopus-base/.github/workflows/common-java-gradle-release.yml@v3.7.0
     permissions:
       contents: write
       packages: write
     with:
       flow-type: hybrid
+      register-release-immediately: true
       java-version: '21'
       commit-hash: ${{ github.event.client_payload.commit }}
       build-version: ${{ github.event.client_payload.project_version }}

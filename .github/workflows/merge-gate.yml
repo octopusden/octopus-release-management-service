@@ -21,12 +21,26 @@ jobs:
   rest-api-lint:
     uses: ./.github/workflows/rest-api-lint.yml
 
+  registration:
+    name: Release registration test
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check release, smoke and legacy registration paths
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: ruby .github/test/release_registration.rb
+
   gate-merge:
     name: gate/merge
     if: ${{ always() }}
-    needs: [build, quality, security, rest-api-lint]
+    needs: [build, quality, security, registration, rest-api-lint]
     runs-on: ubuntu-latest
     steps:
-      - uses: octopusden/octopus-base/.github/actions/merge-gate@v3.0.2
+      - uses: octopusden/octopus-base/.github/actions/merge-gate@v3.7.0
         with:
           needs: ${{ toJson(needs) }}
